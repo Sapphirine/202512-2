@@ -1,0 +1,252 @@
+/* static/dashboard.css */
+
+/* ====== 全局基础样式 ====== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+/* ====== 顶部工具栏 ====== */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px 8px;
+    box-sizing: border-box;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 通用按钮样式（顶部 & loading 用） */
+.link-button,
+.ghost-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.link-button {
+    color: #409eff;
+}
+
+.link-button:hover {
+    text-decoration: underline;
+}
+
+.ghost-button {
+    color: #606266;
+    border: 1px solid #dcdfe6;
+    background: #fff;
+}
+
+.ghost-button:hover {
+    background: #f5f7fa;
+}
+
+/* ====== 全局消息条（错误 / 无作品等） ====== */
+.global-message {
+    max-width: 1200px;
+    margin: 0 auto 8px;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #fdf6ec;
+    color: #e6a23c;
+    font-size: 14px;
+}
+
+/* ====== 主体布局：左侧信息栏 + 右侧图表 ====== */
+.page {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+    padding: 0 24px 24px;
+    box-sizing: border-box;
+
+    display: flex;
+    gap: 16px;
+    min-height: calc(100vh - 80px);
+}
+
+/* ====== 左侧栏 ====== */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    padding: 24px 20px;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+    border-radius: 16px;
+}
+
+.sidebar h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.section-title {
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.info-row {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.info-row .label {
+    color: #666;
+}
+
+.info-row .value {
+    font-weight: 500;
+    margin-left: 4px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-left: 4px;
+    background: #f0f9eb;
+    color: #67c23a;
+}
+
+.tag.low {
+    background: #fef0f0;
+    color: #f56c6c;
+}
+
+.score-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f5f7fa;
+}
+
+.score-value {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.score-sub {
+    font-size: 13px;
+    color: #666;
+}
+
+/* 贡献 / 建议列表 */
+#contribution-list,
+#suggestion-list {
+    padding-left: 18px;
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+/* ====== 右侧图表区域：4 × 1 竖排 ====== */
+.main-grid {
+    flex: 1;
+    padding: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;  /* ⭐ 四张卡片竖排 */
+    gap: 16px;
+}
+
+/* 卡片样式 */
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    padding: 12px 16px;
+    box-sizing: border-box;
+    /* 用普通 block 就够了，不用 flex 撑高度 */
+    display: block;
+}
+
+.card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.card canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 260px;   /* 觉得太高/太矮可以自己调，比如 220 / 300 */
+}
+
+/* ====== Loading 蒙层 & 进度条 ====== */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.6);
+    display: none;                 /* JS 控制为 flex */
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.loading-card {
+    min-width: 260px;
+    max-width: 320px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    font-size: 14px;
+    color: #333;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.loading-text {
+    margin-bottom: 4px;
+}
+
+/* 进度条容器 */
+.loading-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+/* 实际进度条 */
+.loading-progress {
+    width: 0;                        /* JS: setProgress(5/50/75/100) */
+    height: 100%;
+    background: #409eff;
+    border-radius: inherit;
+    transition: width 0.25s ease;
+}
+
+/* loading 卡片里的“终止分析”按钮 */
+.loading-cancel {
+    margin-top: 4px;
+    align-self: flex-end;            /* 右下角 */
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+#suggestions-section {
+  display: none;
+}

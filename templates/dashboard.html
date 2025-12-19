@@ -1,0 +1,133 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>UP 主画像仪表盘</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- 顶部提示条：显示“分析失败 / 无作品”等信息 -->
+    <div id="global-message" class="global-message" style="display:none;"></div>
+
+    <!-- 顶部工具栏：独立在 page 外面 -->
+    <header class="top-bar">
+        <button id="btn-back" class="link-button" data-i18n="back">返回</button>
+
+        <div class="top-bar-right">
+            <button id="btn-lang-toggle" class="link-button">中 / EN</button>
+        </div>
+    </header>
+
+    <!-- 主体区域：左侧信息 + 右侧 4 张图表 -->
+    <div class="page">
+        <!-- 左侧信息栏 -->
+        <aside class="sidebar">
+            <h2 data-i18n="basicInfoTitle">UP 基本信息</h2>
+
+            <div class="info-row">
+                <span class="label" data-i18n="uidLabel">UID：</span>
+                <span id="uid_text" class="value">{{ uid }}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label" data-i18n="upNameLabel">UP主：</span>
+                <span id="up_name" class="value">-</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label" data-i18n="followersLabel">粉丝数：</span>
+                <span id="followers" class="value">-</span>
+            </div>
+
+            <h3 class="section-title" data-i18n="modelSectionTitle">模型判断</h3>
+            <div class="info-row">
+                <span class="label" data-i18n="bizClassLabel">商业分类：</span>
+                <span id="label_name" class="tag">-</span>
+            </div>
+
+            <div class="info-row">
+                <span class="label" data-i18n="confidenceLabel">置信度：</span>
+                <span id="confidence" class="value">-</span>
+            </div>
+
+            <h3 class="section-title" data-i18n="scoreSectionTitle">商业价值评分（综合）</h3>
+            <div class="score-box">
+                <div id="value_score" class="score-value">-</div>
+                <div class="score-sub">
+                    <span data-i18n="scoreRangeLabel">评分区间：</span>
+                    <span id="score_bucket">-</span>
+                    <span id="score_percentile_text"></span>
+                </div>
+                <div class="score-sub">
+                    <span data-i18n="modelConfidenceLabel">模型置信度：</span>
+                    <span id="score_confidence_text">-</span>
+                </div>
+                <div class="score-sub">
+                    <span data-i18n="shapContributionLabel">行为贡献（SHAP）：</span>
+                    <span id="score_shap_text">-</span>
+                </div>
+            </div>
+
+            <h3 class="section-title" data-i18n="aiExplainTitle">AI Explanation</h3>
+            <ul id="contribution-list"></ul>
+
+            <div id="suggestions-section">
+            <h3 class="section-title" data-i18n="suggestionsTitle">Suggestions</h3>
+            <ul id="suggestion-list"></ul>
+            </div>
+
+            <h3 class="section-title" data-i18n="suggestionsSummaryTitle">Summary</h3>
+            <p id="suggestion-summary"></p>
+        </aside>
+
+        <!-- 右侧 2×2 图表网格 -->
+        <main class="main-grid">
+            <!-- interaction: avg_comment_scraped, avg_danmaku -->
+            <section class="card">
+                <div class="card-title">interaction</div>
+                <canvas id="chart_interaction_primary"></canvas>
+            </section>
+
+            <!-- play_stats: avg_play, med_play -->
+            <section class="card">
+                <div class="card-title">play_stats</div>
+                <canvas id="chart_play_stats"></canvas>
+            </section>
+
+            <!-- interaction_behavior: danmaku_missing_rate, comment_repetition, upload_freq -->
+            <section class="card">
+                <div class="card-title">interaction (behavior)</div>
+                <canvas id="chart_interaction_behavior"></canvas>
+            </section>
+
+            <!-- video_length: avg_length, std_length -->
+            <section class="card">
+                <div class="card-title">video_length</div>
+                <canvas id="chart_video_length"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading 蒙层 + 进度条 -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+    <div class="loading-card">
+        <div id="loading-text" class="loading-text">正在分析，请稍候…</div>
+        <div class="loading-bar">
+            <div id="loading-progress" class="loading-progress"></div>
+        </div>
+        <!-- ⭐ 在 loading 卡片里放终止按钮 -->
+        <button id="btn-cancel" class="ghost-button loading-cancel" data-i18n="cancel">
+            终止分析
+        </button>
+    </div>
+</div>
+
+    <script>
+        const UID_FROM_SERVER = "{{ uid }}";
+    </script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
